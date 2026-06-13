@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Favorites | MovieScout{% endblock %}
+
+{% block content %}
+<section class="result-header glass-card">
+    <div>
+        <p class="eyebrow">Saved movies</p>
+        <h1>Your favorites</h1>
+        <p class="muted">Movies you saved while exploring recommendations.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('main.dashboard') }}">Find more movies</a>
+</section>
+
+{% if movies %}
+    <div class="movie-grid result-grid">
+        {% for movie in movies %}
+            {% include "partials/movie_card.html" %}
+        {% endfor %}
+    </div>
+{% else %}
+    <section class="empty-state glass-card">
+        <h2>No favorites yet</h2>
+        <p>Open your dashboard and save movies you like.</p>
+        <a class="btn btn-primary" href="{{ url_for('main.dashboard') }}">Open dashboard</a>
+    </section>
+{% endif %}
+{% endblock %}

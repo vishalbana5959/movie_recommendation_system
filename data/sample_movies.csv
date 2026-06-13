@@ -1,0 +1,69 @@
+movieId,title,genres
+1,Toy Story (1995),Adventure|Animation|Children|Comedy|Fantasy
+2,Jumanji (1995),Adventure|Children|Fantasy
+3,Father of the Bride Part II (1995),Comedy
+4,Heat (1995),Action|Crime|Thriller
+5,Sabrina (1995),Comedy|Romance
+6,GoldenEye (1995),Action|Adventure|Thriller
+7,The American President (1995),Comedy|Drama|Romance
+8,Casino (1995),Crime|Drama
+9,Sense and Sensibility (1995),Drama|Romance
+10,Ace Ventura: When Nature Calls (1995),Comedy
+11,Twelve Monkeys (1995),Mystery|Sci-Fi|Thriller
+12,Babe (1995),Children|Drama
+13,Apollo 13 (1995),Adventure|Drama|IMAX
+14,Batman Forever (1995),Action|Adventure|Comedy|Crime
+15,Clueless (1995),Comedy|Romance
+16,Seven (1995),Mystery|Thriller
+17,Braveheart (1995),Action|Drama|War
+18,Taxi Driver (1976),Crime|Drama|Thriller
+19,Star Wars: Episode IV - A New Hope (1977),Action|Adventure|Sci-Fi
+20,The Empire Strikes Back (1980),Action|Adventure|Sci-Fi
+21,Return of the Jedi (1983),Action|Adventure|Sci-Fi
+22,Jurassic Park (1993),Action|Adventure|Sci-Fi|Thriller
+23,The Matrix (1999),Action|Sci-Fi|Thriller
+24,The Lord of the Rings: The Fellowship of the Ring (2001),Adventure|Fantasy
+25,The Lord of the Rings: The Two Towers (2002),Adventure|Fantasy
+26,The Lord of the Rings: The Return of the King (2003),Action|Adventure|Drama|Fantasy
+27,Finding Nemo (2003),Adventure|Animation|Children|Comedy
+28,The Incredibles (2004),Action|Adventure|Animation|Children|Comedy
+29,Ratatouille (2007),Animation|Children|Drama
+30,WALL-E (2008),Adventure|Animation|Children|Romance|Sci-Fi
+31,Up (2009),Adventure|Animation|Children|Drama
+32,Avatar (2009),Action|Adventure|Sci-Fi|IMAX
+33,Inception (2010),Action|Crime|Drama|Mystery|Sci-Fi|Thriller
+34,The Dark Knight (2008),Action|Crime|Drama|IMAX
+35,Interstellar (2014),Drama|Sci-Fi|IMAX
+36,The Prestige (2006),Drama|Mystery|Sci-Fi|Thriller
+37,Memento (2000),Mystery|Thriller
+38,Shutter Island (2010),Drama|Mystery|Thriller
+39,The Social Network (2010),Drama
+40,The Shawshank Redemption (1994),Crime|Drama
+41,Forrest Gump (1994),Comedy|Drama|Romance|War
+42,Pulp Fiction (1994),Comedy|Crime|Drama|Thriller
+43,Fight Club (1999),Action|Crime|Drama|Thriller
+44,Good Will Hunting (1997),Drama|Romance
+45,The Silence of the Lambs (1991),Crime|Horror|Thriller
+46,Titanic (1997),Drama|Romance
+47,La La Land (2016),Comedy|Drama|Romance
+48,Whiplash (2014),Drama
+49,The Grand Budapest Hotel (2014),Comedy|Drama
+50,Coco (2017),Adventure|Animation|Children
+51,Inside Out (2015),Adventure|Animation|Children|Comedy|Drama
+52,Spider-Man: Into the Spider-Verse (2018),Action|Adventure|Animation|Sci-Fi
+53,Black Panther (2018),Action|Adventure|Sci-Fi
+54,Guardians of the Galaxy (2014),Action|Adventure|Sci-Fi
+55,Mad Max: Fury Road (2015),Action|Adventure|Sci-Fi|Thriller
+56,The Martian (2015),Adventure|Drama|Sci-Fi
+57,Arrival (2016),Sci-Fi
+58,Her (2013),Drama|Romance|Sci-Fi
+59,The Imitation Game (2014),Drama|Thriller|War
+60,A Beautiful Mind (2001),Drama|Romance
+61,Parasite (2019),Comedy|Drama|Thriller
+62,Knives Out (2019),Comedy|Crime|Mystery|Thriller
+63,Dune (2021),Adventure|Drama|Sci-Fi
+64,Top Gun: Maverick (2022),Action|Drama
+65,Everything Everywhere All at Once (2022),Action|Adventure|Comedy|Sci-Fi
+66,The Batman (2022),Action|Crime|Drama
+67,Oppenheimer (2023),Drama
+68,Barbie (2023),Adventure|Comedy|Fantasy

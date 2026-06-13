@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Create Account' if mode == 'register' else 'Login' }} | MovieScout{% endblock %}
+
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-card glass-card">
+        <p class="eyebrow">{{ 'Start your watchlist' if mode == 'register' else 'Welcome back' }}</p>
+        <h1>{{ 'Create your account' if mode == 'register' else 'Login to MovieScout' }}</h1>
+        <p class="muted">
+            {{ 'Signup gives you a private dashboard and favorites list.' if mode == 'register' else 'Continue exploring personalized movie recommendations.' }}
+        </p>
+
+        <form method="POST" class="form-stack">
+            {% if mode == 'register' %}
+                <label>
+                    Full name
+                    <input type="text" name="name" placeholder="Vishal Singh" required>
+                </label>
+            {% endif %}
+
+            <label>
+                Email address
+                <input type="email" name="email" placeholder="you@example.com" required>
+            </label>
+
+            <label>
+                Password
+                <div class="password-row">
+                    <input type="password" name="password" placeholder="Minimum 6 characters" minlength="6" required data-password-input>
+                    <button type="button" class="inline-button" data-password-toggle>Show</button>
+                </div>
+            </label>
+
+            {% if mode == 'register' %}
+                <label>
+                    Confirm password
+                    <input type="password" name="confirm_password" placeholder="Re-enter password" minlength="6" required>
+                </label>
+            {% endif %}
+
+            <button class="btn btn-primary btn-full" type="submit">
+                {{ 'Create account' if mode == 'register' else 'Login' }}
+            </button>
+        </form>
+
+        <p class="auth-switch">
+            {% if mode == 'register' %}
+                Already have an account? <a href="{{ url_for('main.login') }}">Login</a>
+            {% else %}
+                New here? <a href="{{ url_for('main.register') }}">Create an account</a>
+            {% endif %}
+        </p>
+    </div>
+</section>
+{% endblock %}

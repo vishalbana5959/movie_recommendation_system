@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | MovieScout{% endblock %}
+
+{% block content %}
+<section class="dashboard-hero glass-card">
+    <div>
+        <p class="eyebrow">Welcome, {{ current_user.name.split()[0] }}</p>
+        <h1>Find your next movie.</h1>
+        <p class="muted">Choose a movie title, one or more genres, or combine both for hybrid recommendations.</p>
+    </div>
+    <div class="dataset-summary">
+        <span>{{ stats.movie_count }} movies</span>
+        <span>{{ stats.genre_count }} genres</span>
+        <span>{{ stats.name }}</span>
+    </div>
+</section>
+
+<section class="recommendation-workspace">
+    <form action="{{ url_for('main.recommend') }}" method="POST" class="recommend-form glass-card">
+        <div class="form-header">
+            <p class="eyebrow">Recommendation input</p>
+            <h2>Search by movie name or genre</h2>
+        </div>
+
+        <label>
+            Movie name
+            <input type="text" name="movie_title" placeholder="Example: Toy Story, Inception, Matrix" autocomplete="off" data-suggestion-input>
+            <div class="suggestion-box" data-suggestion-box></div>
+        </label>
+
+        <div>
+            <span class="label-text">Recommendation mode</span>
+            <div class="mode-grid">
+                <label class="radio-card"><input type="radio" name="mode" value="hybrid" checked> Hybrid</label>
+                <label class="radio-card"><input type="radio" name="mode" value="title"> Movie name only</label>
+                <label class="radio-card"><input type="radio" name="mode" value="genre"> Genre only</label>
+            </div>
+        </div>
+
+        <div>
+            <span class="label-text">Genres</span>
+            <div class="genre-cloud">
+                {% for genre in genres %}
+                    <label class="genre-chip">
+                        <input type="checkbox" name="genres" value="{{ genre }}">
+                        <span>{{ genre }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+        </div>
+
+        <button class="btn btn-primary btn-full" type="submit">Generate recommendations</button>
+    </form>
+
+    <aside class="side-panel glass-card">
+        <h3>Recent searches</h3>
+        {% if recent_searches %}
+            <ul class="history-list">
+                {% for item in recent_searches %}
+                    <li><span>{{ item.query_text }}</span><small>{{ item.search_type }}</small></li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="muted">Your recent searches will appear here.</p>
+        {% endif %}
+    </aside>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <p class="eyebrow">Popular movies</p>
+        <h2>Good titles to test first</h2>
+    </div>
+    <div class="movie-grid">
+        {% for movie in popular %}
+            {% include "partials/movie_card.html" %}
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

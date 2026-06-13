@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Recommendations | MovieScout{% endblock %}
+
+{% block content %}
+<section class="result-header glass-card">
+    <div>
+        <p class="eyebrow">Recommendation results</p>
+        <h1>Your movie suggestions</h1>
+        {% if source_movie %}
+            <p class="muted">Because you searched for <strong>{{ source_movie.title }}</strong>.</p>
+        {% elif title_query or selected_genres %}
+            <p class="muted">
+                Based on
+                {% if title_query %}<strong>{{ title_query }}</strong>{% endif %}
+                {% if selected_genres %} {{ selected_genres | join(', ') }}{% endif %}
+            </p>
+        {% endif %}
+    </div>
+    <a class="btn btn-secondary" href="{{ url_for('main.dashboard') }}">Try another search</a>
+</section>
+
+{% if recommendations %}
+    <div class="movie-grid result-grid">
+        {% for movie in recommendations %}
+            {% include "partials/movie_card.html" %}
+        {% endfor %}
+    </div>
+{% else %}
+    <section class="empty-state glass-card">
+        <h2>No recommendations found</h2>
+        <p>Try another movie title, select fewer genres, or download the full MovieLens latest-small dataset.</p>
+        <a class="btn btn-primary" href="{{ url_for('main.dashboard') }}">Back to dashboard</a>
+    </section>
+{% endif %}
+{% endblock %}

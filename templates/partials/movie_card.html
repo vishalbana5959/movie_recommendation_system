@@ -1,0 +1,33 @@
+<article class="movie-card">
+    <a class="poster" href="{{ url_for('main.movie_details', movie_id=movie.movieId) if current_user.is_authenticated else url_for('main.login') }}">
+        <span>{{ movie.title[:1] }}</span>
+    </a>
+    <div class="movie-body">
+        <div class="movie-title-row">
+            <h3>{{ movie.title }}</h3>
+            <span class="year">{{ movie.year }}</span>
+        </div>
+        <div class="tag-row small-tags">
+            {% for genre in movie.genres[:3] %}
+                <span class="tag">{{ genre }}</span>
+            {% endfor %}
+        </div>
+        <div class="movie-meta">
+            <span>⭐ {{ movie.avg_rating }}</span>
+            <span>{{ movie.rating_count }} ratings</span>
+        </div>
+        {% if movie.match_score is not none %}
+            <div class="score-bar" title="Recommendation match score">
+                <span style="width: {{ (movie.match_score * 100) | round(0) }}%"></span>
+            </div>
+        {% endif %}
+        {% if current_user.is_authenticated %}
+            <div class="card-actions">
+                <a href="{{ url_for('main.movie_details', movie_id=movie.movieId) }}">Details</a>
+                <form action="{{ url_for('main.toggle_favorite', movie_id=movie.movieId) }}" method="POST">
+                    <button type="submit">{{ 'Saved' if movie.movieId in favorite_ids else 'Save' }}</button>
+                </form>
+            </div>
+        {% endif %}
+    </div>
+</article>
